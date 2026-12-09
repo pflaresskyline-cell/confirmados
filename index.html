@@ -1,94 +1,176 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestão de Confirmações & Lista de Presença</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
   </style>
 </head>
+
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
+  <!-- CABEÇALHO -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-3">
+
       <div class="flex items-center space-x-3">
         <div class="p-2.5 bg-amber-500 text-white rounded-xl shadow-md">
           <i class="fa-solid fa-champagne-glasses text-xl"></i>
         </div>
+
         <div>
           <h1 class="text-xl font-bold text-slate-900">Lista de Convidados</h1>
           <p class="text-xs text-slate-500">Gestão & Confirmação de Presença</p>
         </div>
       </div>
-      <div class="flex gap-2">
-        <button onclick="exportCSV()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 flex items-center gap-2">
-          <i class="fa-solid fa-file-csv text-emerald-600"></i> Exportar CSV
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportCSV()"
+          class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-file-csv text-emerald-600"></i>
+          Exportar CSV
         </button>
-        <button onclick="openModal()" class="px-4 py-2 text-sm font-medium text-white bg-amber-500 rounded-lg hover:bg-amber-600 flex items-center gap-2 shadow-sm">
-          <i class="fa-solid fa-plus"></i> Novo Convidado
+
+        <button onclick="openModal()"
+          class="px-4 py-2 text-sm font-medium text-white bg-amber-500 rounded-lg hover:bg-amber-600 flex items-center gap-2 shadow-sm">
+          <i class="fa-solid fa-plus"></i>
+          Novo Convidado
         </button>
       </div>
+
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- Indicadores -->
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+
+    <!-- DASHBOARD -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+
+      <!-- TOTAL CONFIRMADOS PAGANTES -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold text-slate-400 uppercase">Total Confirmados</span>
         <div class="text-2xl font-bold text-slate-800 mt-1" id="stat-total">0</div>
-        <div class="text-xs text-slate-500" id="stat-sub-pessoas">0 adu + 0 cri</div>
+        <div class="text-xs text-slate-500" id="stat-sub-pessoas">0 adultos + 0 crianças</div>
       </div>
+
+      <!-- PRESENTES -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold text-slate-400 uppercase">Presentes no Evento</span>
         <div class="text-2xl font-bold text-emerald-600 mt-1" id="stat-presentes">0</div>
         <div class="text-xs text-slate-500" id="stat-perc-presentes">0% do total</div>
       </div>
+
+      <!-- GRUPOS -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold text-slate-400 uppercase">Grupos/Famílias</span>
         <div class="text-2xl font-bold text-slate-800 mt-1" id="stat-grupos">0</div>
-        <div class="text-xs text-slate-500">registos no sistema</div>
+        <div class="text-xs text-slate-500">registros no sistema</div>
       </div>
+
+      <!-- PAULO -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold text-slate-400 uppercase">Pai - Paulo</span>
         <div class="text-2xl font-bold text-indigo-600 mt-1" id="stat-paulo">0</div>
         <div class="text-xs text-slate-500" id="stat-paulo-grupos">0 grupos</div>
       </div>
+
+      <!-- JOSI -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold text-slate-400 uppercase">Mãe - Josi</span>
         <div class="text-2xl font-bold text-rose-600 mt-1" id="stat-josi">0</div>
         <div class="text-xs text-slate-500" id="stat-josi-grupos">0 grupos</div>
       </div>
+
+      <!-- ADULTOS -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Adultos</span>
+        <div class="text-2xl font-bold text-indigo-600 mt-1" id="stat-adultos">0</div>
+        <div class="text-xs text-slate-500">Total de adultos</div>
+      </div>
+
+      <!-- CRIANÇAS -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Crianças</span>
+        <div class="text-2xl font-bold text-sky-600 mt-1" id="stat-criancas">0</div>
+        <div class="text-xs text-slate-500">Total de crianças</div>
+      </div>
+
+      <!-- CRIANÇAS 0800 -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Crianças 0800</span>
+        <div class="text-2xl font-bold text-rose-600 mt-1" id="stat-0800">0</div>
+        <div class="text-xs text-slate-500">Entradas gratuitas</div>
+      </div>
+
+      <!-- CRIANÇAS PAGANTES -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Crianças Pagantes</span>
+        <div class="text-2xl font-bold text-amber-600 mt-1" id="stat-criancas-pagantes">0</div>
+        <div class="text-xs text-slate-500">Crianças sem gratuidade</div>
+      </div>
+
+      <!-- TOTAL GERAL -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-semibold text-slate-400 uppercase">Total Geral</span>
+        <div class="text-2xl font-bold text-emerald-600 mt-1" id="stat-total-geral">0</div>
+        <div class="text-xs text-slate-500">Incluindo crianças 0800</div>
+      </div>
+
     </div>
 
-    <!-- Filtros -->
+    <!-- FILTROS -->
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6 flex flex-wrap gap-3 justify-between items-center">
-      <input type="text" id="search-input" placeholder="Buscar por nome ou telefone..." oninput="renderTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-amber-500">
+
+      <input type="text"
+        id="search-input"
+        placeholder="Buscar por nome ou telefone..."
+        oninput="renderTable()"
+        class="px-3 py-2 border border-slate-300 rounded-lg text-sm w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-amber-500">
+
       <div class="flex flex-wrap gap-2">
-        <select id="filter-convidado" onchange="renderTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+
+        <select id="filter-convidado"
+          onchange="renderTable()"
+          class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
           <option value="">Todos Convidado De</option>
           <option value="Pai - Paulo">Pai - Paulo</option>
           <option value="Mãe - Josi">Mãe - Josi</option>
         </select>
-        <select id="filter-status" onchange="renderTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+
+        <select id="filter-status"
+          onchange="renderTable()"
+          class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
           <option value="">Todos os Status</option>
           <option value="presente">Presentes</option>
           <option value="ausente">Ausentes</option>
         </select>
-        <button onclick="loadData()" class="p-2 border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50">
+
+        <button onclick="loadData()"
+          class="p-2 border border-slate-300 text-slate-600 rounded-lg hover:bg-slate-50">
           <i class="fa-solid fa-rotate"></i>
         </button>
+
       </div>
     </div>
 
-    <!-- Tabela -->
+    <!-- TABELA -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
+
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
               <th class="p-4">Status Presença</th>
@@ -96,88 +178,185 @@
               <th class="p-4">Telefone</th>
               <th class="p-4">Convidado De</th>
               <th class="p-4">Pessoas</th>
+              <th class="p-4">Crianças 0800</th>
               <th class="p-4">Mesa</th>
               <th class="p-4">Obs. Mesa</th>
               <th class="p-4 text-right">Ações</th>
             </tr>
           </thead>
+
           <tbody id="table-body" class="divide-y divide-slate-200 text-sm">
             <tr>
-              <td colspan="8" class="p-8 text-center text-slate-400">
+              <td colspan="9" class="p-8 text-center text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-500"></i>
                 <p>A carregar confirmações...</p>
               </td>
             </tr>
           </tbody>
+
         </table>
       </div>
     </div>
+
   </main>
 
-  <!-- Modal Formulário -->
-  <div id="modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
+  <!-- MODAL FORMULÁRIO -->
+  <div id="modal"
+    class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden max-h-[95vh] overflow-y-auto">
+
       <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
         <h3 class="font-bold text-slate-800" id="modal-title">Novo Convidado</h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
+
       <form id="guest-form" onsubmit="saveGuest(event)" class="p-6 space-y-4">
+
         <input type="hidden" id="form-id">
+
+        <!-- NOME -->
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Nome Completo *</label>
-          <input type="text" id="form-nome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">
+            Nome Completo *
+          </label>
+          <input type="text" id="form-nome" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
         </div>
-        <div class="grid grid-cols-2 gap-4">
+
+        <!-- TELEFONE E CONVIDADO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Telefone *</label>
-            <input type="text" id="form-telefone" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Telefone *
+            </label>
+            <input type="text" id="form-telefone" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Convidado De *</label>
-            <select id="form-convidado" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Convidado De *
+            </label>
+            <select id="form-convidado" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
               <option value="Pai - Paulo">Pai - Paulo</option>
               <option value="Mãe - Josi">Mãe - Josi</option>
             </select>
           </div>
+
         </div>
-        <div class="grid grid-cols-2 gap-4">
+
+        <!-- ADULTOS E CRIANÇAS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Adultos (mín. 1) *</label>
-            <input type="number" id="form-adultos" min="1" value="1" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Adultos (mín. 1) *
+            </label>
+            <input type="number" id="form-adultos" min="1" value="1" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Crianças</label>
-            <input type="number" id="form-criancas" min="0" value="0" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Crianças
+            </label>
+            <input type="number" id="form-criancas" min="0" value="0" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
+
         </div>
-        <div class="grid grid-cols-2 gap-4">
+
+        <!-- CRIANÇAS 0800 -->
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+
+          <label class="block text-sm font-bold text-rose-700 mb-1">
+            <i class="fa-solid fa-gift mr-1"></i>
+            Crianças 0800 (Gratuidade)
+          </label>
+
+          <input type="number"
+            id="form-criancas-0800"
+            min="0"
+            value="0"
+            required
+            class="w-full px-3 py-2 border border-rose-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-400">
+
+          <p class="text-xs text-rose-600 mt-2">
+            Informe quantas crianças deste grupo terão entrada gratuita.
+            Essas crianças não serão somadas ao total de convidados pagantes.
+          </p>
+
+        </div>
+
+        <!-- MESA E STATUS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nº da Mesa</label>
-            <input type="number" id="form-mesa" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Nº da Mesa
+            </label>
+            <input type="number" id="form-mesa"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
           </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Status Presença</label>
-            <select id="form-presente" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">
+              Status Presença
+            </label>
+            <select id="form-presente"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
               <option value="false">Ausente</option>
               <option value="true">Presente</option>
             </select>
           </div>
+
         </div>
+
+        <!-- OBSERVAÇÕES -->
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Observações da Mesa</label>
-          <textarea id="form-obs" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">
+            Observações da Mesa
+          </label>
+          <textarea id="form-obs" rows="2"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
         </div>
+
+        <!-- BOTÕES -->
         <div class="flex justify-end gap-2 pt-4">
-          <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg">Cancelar</button>
-          <button type="submit" class="px-4 py-2 text-sm text-white bg-amber-500 rounded-lg hover:bg-amber-600">Guardar</button>
+
+          <button type="button" onclick="closeModal()"
+            class="px-4 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg">
+            Cancelar
+          </button>
+
+          <button type="submit" id="btn-save"
+            class="px-4 py-2 text-sm text-white bg-amber-500 rounded-lg hover:bg-amber-600">
+            Guardar
+          </button>
+
         </div>
+
       </form>
     </div>
   </div>
 
+  <!-- JAVASCRIPT -->
   <script>
+
+    // ==========================================
+    // CONFIGURAÇÃO SUPABASE
+    // ==========================================
+
     const SUPABASE_URL = "https://wtujaawfxmfqgvvwkjce.supabase.co";
+
     const SUPABASE_KEY = "sb_publishable_Tgu_ZkuqGcDdRxeisegrQQ_DU1-QKPx";
+
     const HEADERS = {
       "apikey": SUPABASE_KEY,
       "Authorization": `Bearer ${SUPABASE_KEY}`,
@@ -187,177 +366,693 @@
 
     let allData = [];
 
+    // ==========================================
+    // PROTEÇÃO DE TEXTO HTML
+    // ==========================================
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    // ==========================================
+    // CARREGAR DADOS
+    // ==========================================
+
     async function loadData() {
+
       const tbody = document.getElementById('table-body');
-      tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-500"></i><p>A carregar confirmações...</p></td></tr>`;
-      
+
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="9" class="p-8 text-center text-slate-400">
+            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-amber-500"></i>
+            <p>A carregar confirmações...</p>
+          </td>
+        </tr>
+      `;
+
       try {
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/confirmacoes?select=*&order=created_at.desc`, { headers: HEADERS });
+
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/confirmacoes?select=*&order=created_at.desc`,
+          { headers: HEADERS }
+        );
+
         if (!response.ok) {
           const errText = await response.text();
           throw new Error(`Erro API ${response.status}: ${errText}`);
         }
+
         allData = await response.json();
+
         renderStats();
         renderTable();
+
       } catch (err) {
+
         console.error(err);
-        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-rose-500 font-medium">Erro ao carregar os dados:<br><span class="text-xs text-slate-500">${err.message}</span></td></tr>`;
+
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="p-8 text-center text-rose-500 font-medium">
+              Erro ao carregar os dados:
+              <br>
+              <span class="text-xs text-slate-500">${escapeHTML(err.message)}</span>
+            </td>
+          </tr>
+        `;
+
       }
     }
 
+    // ==========================================
+    // DASHBOARD / INDICADORES
+    // ==========================================
+
     function renderStats() {
-      const totalAdultos = allData.reduce((acc, i) => acc + (i.adultos || 0), 0);
-      const totalCriancas = allData.reduce((acc, i) => acc + (i.criancas || 0), 0);
-      const totalPessoas = totalAdultos + totalCriancas;
-      
+
+      // TOTAL DE ADULTOS
+      const totalAdultos = allData.reduce(
+        (acc, i) => acc + (Number(i.adultos) || 0), 0
+      );
+
+      // TOTAL DE CRIANÇAS (INCLUINDO AS 0800)
+      const totalCriancas = allData.reduce(
+        (acc, i) => acc + (Number(i.criancas) || 0), 0
+      );
+
+      // TOTAL DE CRIANÇAS GRATUITAS
+      const total0800 = allData.reduce(
+        (acc, i) => acc + (Number(i.criancas_0800) || 0), 0
+      );
+
+      // CRIANÇAS PAGANTES
+      const criancasPagantes = totalCriancas - total0800;
+
+      // TOTAL DE CONVIDADOS PAGANTES
+      const totalConvidados = totalAdultos + criancasPagantes;
+
+      // TOTAL GERAL INCLUINDO AS CRIANÇAS 0800
+      const totalGeral = totalAdultos + totalCriancas;
+
+      // PRESENTES
       const presentes = allData.filter(i => i.presente);
-      const presPessoas = presentes.reduce((acc, i) => acc + (i.adultos || 0) + (i.criancas || 0), 0);
 
-      const pauloData = allData.filter(i => i.convidado_de === 'Pai - Paulo');
-      const pauloTotal = pauloData.reduce((acc, i) => acc + (i.adultos || 0) + (i.criancas || 0), 0);
+      const presAdultos = presentes.reduce(
+        (acc, i) => acc + (Number(i.adultos) || 0), 0
+      );
 
-      const josiData = allData.filter(i => i.convidado_de === 'Mãe - Josi');
-      const josiTotal = josiData.reduce((acc, i) => acc + (i.adultos || 0) + (i.criancas || 0), 0);
+      const presCriancas = presentes.reduce(
+        (acc, i) => acc + (Number(i.criancas) || 0), 0
+      );
 
-      document.getElementById('stat-total').innerText = totalPessoas;
-      document.getElementById('stat-sub-pessoas').innerText = `${totalAdultos} adu + ${totalCriancas} cri`;
+      const pres0800 = presentes.reduce(
+        (acc, i) => acc + (Number(i.criancas_0800) || 0), 0
+      );
+
+      const presPessoas = presAdultos + presCriancas - pres0800;
+
+      // DADOS DO PAI PAULO
+      const pauloData = allData.filter(
+        i => i.convidado_de === 'Pai - Paulo'
+      );
+
+      const pauloTotal = pauloData.reduce(
+        (acc, i) => acc +
+          (Number(i.adultos) || 0) +
+          (Number(i.criancas) || 0) -
+          (Number(i.criancas_0800) || 0),
+        0
+      );
+
+      // DADOS DA MÃE JOSI
+      const josiData = allData.filter(
+        i => i.convidado_de === 'Mãe - Josi'
+      );
+
+      const josiTotal = josiData.reduce(
+        (acc, i) => acc +
+          (Number(i.adultos) || 0) +
+          (Number(i.criancas) || 0) -
+          (Number(i.criancas_0800) || 0),
+        0
+      );
+
+      // ATUALIZAR INDICADORES ORIGINAIS
+
+      document.getElementById('stat-total').innerText = totalConvidados;
+
+      document.getElementById('stat-sub-pessoas').innerText =
+        `${totalAdultos} adultos + ${criancasPagantes} crianças pagantes`;
+
       document.getElementById('stat-presentes').innerText = presPessoas;
-      document.getElementById('stat-perc-presentes').innerText = totalPessoas > 0 ? `${Math.round((presPessoas / totalPessoas) * 100)}% do total` : '0%';
+
+      document.getElementById('stat-perc-presentes').innerText =
+        totalConvidados > 0
+          ? `${Math.round((presPessoas / totalConvidados) * 100)}% do total`
+          : '0%';
+
       document.getElementById('stat-grupos').innerText = allData.length;
+
       document.getElementById('stat-paulo').innerText = pauloTotal;
-      document.getElementById('stat-paulo-grupos').innerText = `${pauloData.length} grupos`;
+
+      document.getElementById('stat-paulo-grupos').innerText =
+        `${pauloData.length} grupos`;
+
       document.getElementById('stat-josi').innerText = josiTotal;
-      document.getElementById('stat-josi-grupos').innerText = `${josiData.length} grupos`;
+
+      document.getElementById('stat-josi-grupos').innerText =
+        `${josiData.length} grupos`;
+
+      // ATUALIZAR NOVOS INDICADORES
+
+      document.getElementById('stat-adultos').innerText = totalAdultos;
+
+      document.getElementById('stat-criancas').innerText = totalCriancas;
+
+      document.getElementById('stat-0800').innerText = total0800;
+
+      document.getElementById('stat-criancas-pagantes').innerText =
+        criancasPagantes;
+
+      document.getElementById('stat-total-geral').innerText = totalGeral;
+
     }
 
+    // ==========================================
+    // TABELA E FILTROS
+    // ==========================================
+
     function renderTable() {
+
       const search = document.getElementById('search-input').value.toLowerCase();
-      const convidadoFilter = document.getElementById('filter-convidado').value;
-      const statusFilter = document.getElementById('filter-status').value;
+
+      const convidadoFilter =
+        document.getElementById('filter-convidado').value;
+
+      const statusFilter =
+        document.getElementById('filter-status').value;
 
       const filtered = allData.filter(item => {
-        const matchesSearch = item.nome.toLowerCase().includes(search) || item.telefone.includes(search);
-        const matchesConvidado = !convidadoFilter || item.convidado_de === convidadoFilter;
-        const matchesStatus = !statusFilter || (statusFilter === 'presente' ? item.presente : !item.presente);
+
+        const nome = String(item.nome || '').toLowerCase();
+        const telefone = String(item.telefone || '').toLowerCase();
+
+        const matchesSearch =
+          nome.includes(search) || telefone.includes(search);
+
+        const matchesConvidado =
+          !convidadoFilter || item.convidado_de === convidadoFilter;
+
+        const matchesStatus =
+          !statusFilter ||
+          (statusFilter === 'presente' ? item.presente : !item.presente);
+
         return matchesSearch && matchesConvidado && matchesStatus;
+
       });
 
       const tbody = document.getElementById('table-body');
+
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-400">Nenhum registo encontrado.</td></tr>`;
+
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="p-8 text-center text-slate-400">
+              Nenhum registro encontrado.
+            </td>
+          </tr>
+        `;
+
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="p-4">
-            <button onclick="togglePresente(${item.id}, ${!item.presente})" class="px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 ${item.presente ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">
-              <i class="fa-solid ${item.presente ? 'fa-check' : 'fa-clock'}"></i>
-              ${item.presente ? 'Presente' : 'Ausente'}
-            </button>
-          </td>
-          <td class="p-4 font-semibold text-slate-900">${item.nome}</td>
-          <td class="p-4 text-slate-600">${item.telefone}</td>
-          <td class="p-4">
-            <span class="px-2.5 py-1 rounded-md text-xs font-medium ${item.convidado_de === 'Pai - Paulo' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
-              ${item.convidado_de}
-            </span>
-          </td>
-          <td class="p-4 text-slate-700 font-medium">
-            ${item.adultos + item.criancas} <span class="text-xs text-slate-400">(${item.adultos}A + ${item.criancas}C)</span>
-          </td>
-          <td class="p-4 font-medium text-slate-800">${item.mesa_numero ? `Mesa ${item.mesa_numero}` : '-'}</td>
-          <td class="p-4 text-xs text-slate-500 max-w-xs truncate">${item.observacoes_mesa || '-'}</td>
-          <td class="p-4 text-right space-x-2">
-            <button onclick='editGuest(${JSON.stringify(item)})' class="p-1.5 text-slate-500 hover:text-amber-600 rounded"><i class="fa-solid fa-pen-to-square"></i></button>
-            <button onclick="deleteGuest(${item.id})" class="p-1.5 text-slate-500 hover:text-rose-600 rounded"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = filtered.map(item => {
+
+        const adultos = Number(item.adultos) || 0;
+        const criancas = Number(item.criancas) || 0;
+        const criancas0800 = Number(item.criancas_0800) || 0;
+
+        const totalPessoas = adultos + criancas;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+
+            <!-- STATUS -->
+            <td class="p-4">
+
+              <button
+                onclick="togglePresente(${Number(item.id)}, ${!item.presente})"
+                class="px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5
+                ${item.presente
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">
+
+                <i class="fa-solid ${item.presente ? 'fa-check' : 'fa-clock'}"></i>
+
+                ${item.presente ? 'Presente' : 'Ausente'}
+
+              </button>
+
+            </td>
+
+            <!-- NOME -->
+            <td class="p-4 font-semibold text-slate-900">
+              ${escapeHTML(item.nome)}
+            </td>
+
+            <!-- TELEFONE -->
+            <td class="p-4 text-slate-600">
+              ${escapeHTML(item.telefone)}
+            </td>
+
+            <!-- CONVIDADO -->
+            <td class="p-4">
+
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium
+                ${item.convidado_de === 'Pai - Paulo'
+                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                  : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+
+                ${escapeHTML(item.convidado_de)}
+
+              </span>
+
+            </td>
+
+            <!-- PESSOAS -->
+            <td class="p-4 text-slate-700 font-medium">
+
+              ${totalPessoas}
+
+              <span class="text-xs text-slate-400">
+                (${adultos}A + ${criancas}C)
+              </span>
+
+            </td>
+
+            <!-- CRIANÇAS 0800 -->
+            <td class="p-4">
+
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+
+                <i class="fa-solid fa-gift mr-1"></i>
+                ${criancas0800}
+
+              </span>
+
+            </td>
+
+            <!-- MESA -->
+            <td class="p-4 font-medium text-slate-800">
+
+              ${item.mesa_numero
+                ? `Mesa ${escapeHTML(item.mesa_numero)}`
+                : '-'}
+
+            </td>
+
+            <!-- OBSERVAÇÕES -->
+            <td class="p-4 text-xs text-slate-500 max-w-xs truncate"
+                title="${escapeHTML(item.observacoes_mesa || '')}">
+
+              ${escapeHTML(item.observacoes_mesa || '-')}
+
+            </td>
+
+            <!-- AÇÕES -->
+            <td class="p-4 text-right whitespace-nowrap space-x-2">
+
+              <button
+                onclick="editGuestById(${Number(item.id)})"
+                class="p-1.5 text-slate-500 hover:text-amber-600 rounded"
+                title="Editar">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+              </button>
+
+              <button
+                onclick="deleteGuest(${Number(item.id)})"
+                class="p-1.5 text-slate-500 hover:text-rose-600 rounded"
+                title="Excluir">
+
+                <i class="fa-solid fa-trash"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+        `;
+
+      }).join('');
+
     }
+
+    // ==========================================
+    // ALTERAR STATUS DE PRESENÇA
+    // ==========================================
 
     async function togglePresente(id, status) {
-      const resp = await fetch(`${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: HEADERS,
-        body: JSON.stringify({ presente: status })
-      });
-      if (resp.ok) loadData();
+
+      try {
+
+        const resp = await fetch(
+          `${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}`,
+          {
+            method: 'PATCH',
+            headers: HEADERS,
+            body: JSON.stringify({ presente: status })
+          }
+        );
+
+        if (!resp.ok) {
+          throw new Error(await resp.text());
+        }
+
+        await loadData();
+
+      } catch (err) {
+
+        alert('Erro ao atualizar presença: ' + err.message);
+
+      }
+
     }
+
+    // ==========================================
+    // ABRIR MODAL / CADASTRO / EDIÇÃO
+    // ==========================================
 
     function openModal(data = null) {
-      document.getElementById('modal-title').innerText = data ? 'Editar Convidado' : 'Novo Convidado';
-      document.getElementById('form-id').value = data ? data.id : '';
-      document.getElementById('form-nome').value = data ? data.nome : '';
-      document.getElementById('form-telefone').value = data ? data.telefone : '';
-      document.getElementById('form-convidado').value = data ? data.convidado_de : 'Pai - Paulo';
-      document.getElementById('form-adultos').value = data ? data.adultos : 1;
-      document.getElementById('form-criancas').value = data ? data.criancas : 0;
-      document.getElementById('form-mesa').value = data && data.mesa_numero ? data.mesa_numero : '';
-      document.getElementById('form-presente').value = data ? String(data.presente) : 'false';
-      document.getElementById('form-obs').value = data && data.observacoes_mesa ? data.observacoes_mesa : '';
-      
+
+      document.getElementById('modal-title').innerText =
+        data ? 'Editar Convidado' : 'Novo Convidado';
+
+      document.getElementById('form-id').value =
+        data ? data.id : '';
+
+      document.getElementById('form-nome').value =
+        data ? data.nome : '';
+
+      document.getElementById('form-telefone').value =
+        data ? data.telefone : '';
+
+      document.getElementById('form-convidado').value =
+        data ? data.convidado_de : 'Pai - Paulo';
+
+      document.getElementById('form-adultos').value =
+        data ? data.adultos : 1;
+
+      document.getElementById('form-criancas').value =
+        data ? data.criancas : 0;
+
+      // NOVO CAMPO CRIANÇAS 0800
+      document.getElementById('form-criancas-0800').value =
+        data ? (data.criancas_0800 || 0) : 0;
+
+      document.getElementById('form-mesa').value =
+        data && data.mesa_numero ? data.mesa_numero : '';
+
+      document.getElementById('form-presente').value =
+        data ? String(data.presente) : 'false';
+
+      document.getElementById('form-obs').value =
+        data && data.observacoes_mesa
+          ? data.observacoes_mesa
+          : '';
+
       const modal = document.getElementById('modal');
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
     }
+
+    // ==========================================
+    // FECHAR MODAL
+    // ==========================================
 
     function closeModal() {
+
       const modal = document.getElementById('modal');
+
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+
     }
 
-    function editGuest(item) { openModal(item); }
+    // ==========================================
+    // EDITAR CONVIDADO
+    // ==========================================
+
+    function editGuestById(id) {
+
+      const item = allData.find(i => Number(i.id) === Number(id));
+
+      if (item) {
+        openModal(item);
+      }
+
+    }
+
+    // ==========================================
+    // SALVAR CONVIDADO
+    // ==========================================
 
     async function saveGuest(e) {
+
       e.preventDefault();
+
       const id = document.getElementById('form-id').value;
+
+      const adultos = parseInt(
+        document.getElementById('form-adultos').value
+      ) || 0;
+
+      const criancas = parseInt(
+        document.getElementById('form-criancas').value
+      ) || 0;
+
+      const criancas0800 = parseInt(
+        document.getElementById('form-criancas-0800').value
+      ) || 0;
+
+      // VALIDAÇÕES
+      if (adultos < 1) {
+        alert('É necessário informar pelo menos 1 adulto.');
+        return;
+      }
+
+      if (criancas < 0 || criancas0800 < 0) {
+        alert('As quantidades não podem ser negativas.');
+        return;
+      }
+
+      if (criancas0800 > criancas) {
+        alert(
+          'A quantidade de crianças 0800 não pode ser maior que o total de crianças.'
+        );
+        return;
+      }
+
       const payload = {
-        nome: document.getElementById('form-nome').value,
-        telefone: document.getElementById('form-telefone').value,
+
+        nome: document.getElementById('form-nome').value.trim(),
+
+        telefone: document.getElementById('form-telefone').value.trim(),
+
         convidado_de: document.getElementById('form-convidado').value,
-        adultos: parseInt(document.getElementById('form-adultos').value),
-        criancas: parseInt(document.getElementById('form-criancas').value),
-        mesa_numero: document.getElementById('form-mesa').value ? parseInt(document.getElementById('form-mesa').value) : null,
-        presente: document.getElementById('form-presente').value === 'true',
-        observacoes_mesa: document.getElementById('form-obs').value || null
+
+        adultos: adultos,
+
+        criancas: criancas,
+
+        // NOVO CAMPO
+        criancas_0800: criancas0800,
+
+        mesa_numero:
+          document.getElementById('form-mesa').value
+            ? parseInt(document.getElementById('form-mesa').value)
+            : null,
+
+        presente:
+          document.getElementById('form-presente').value === 'true',
+
+        observacoes_mesa:
+          document.getElementById('form-obs').value.trim() || null
+
       };
 
-      const url = id ? `${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}` : `${SUPABASE_URL}/rest/v1/confirmacoes`;
+      const url = id
+        ? `${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}`
+        : `${SUPABASE_URL}/rest/v1/confirmacoes`;
+
       const method = id ? 'PATCH' : 'POST';
 
-      const resp = await fetch(url, { method, headers: HEADERS, body: JSON.stringify(payload) });
-      if (resp.ok) {
+      const btn = document.getElementById('btn-save');
+
+      btn.disabled = true;
+      btn.innerText = 'Salvando...';
+
+      try {
+
+        const resp = await fetch(url, {
+          method: method,
+          headers: HEADERS,
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+          throw new Error(await resp.text());
+        }
+
         closeModal();
-        loadData();
-      } else {
-        alert("Erro ao guardar registo: " + (await resp.text()));
+
+        document.getElementById('guest-form').reset();
+
+        await loadData();
+
+      } catch (err) {
+
+        alert('Erro ao guardar registro: ' + err.message);
+
+      } finally {
+
+        btn.disabled = false;
+        btn.innerText = 'Guardar';
+
       }
+
     }
+
+    // ==========================================
+    // EXCLUIR CONVIDADO
+    // ==========================================
 
     async function deleteGuest(id) {
-      if (confirm('Tem a certeza que deseja eliminar este convidado?')) {
-        const resp = await fetch(`${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}`, { method: 'DELETE', headers: HEADERS });
-        if (resp.ok) loadData();
+
+      if (!confirm('Tem certeza que deseja eliminar este convidado?')) {
+        return;
       }
+
+      try {
+
+        const resp = await fetch(
+          `${SUPABASE_URL}/rest/v1/confirmacoes?id=eq.${id}`,
+          {
+            method: 'DELETE',
+            headers: HEADERS
+          }
+        );
+
+        if (!resp.ok) {
+          throw new Error(await resp.text());
+        }
+
+        await loadData();
+
+      } catch (err) {
+
+        alert('Erro ao excluir convidado: ' + err.message);
+
+      }
+
     }
+
+    // ==========================================
+    // EXPORTAR CSV
+    // ==========================================
 
     function exportCSV() {
-      const headers = ["ID", "Nome", "Telefone", "Convidado De", "Adultos", "Crianças", "Mesa", "Presente", "Obs Mesa"];
-      const rows = allData.map(i => [i.id, `"${i.nome}"`, `"${i.telefone}"`, `"${i.convidado_de}"`, i.adultos, i.criancas, i.mesa_numero || '', i.presente ? 'Sim' : 'Não', `"${i.observacoes_mesa || ''}"`]);
-      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
-      const encodedUri = encodeURI(csvContent);
-      const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", "lista_confirmacoes.csv");
+
+      const headers = [
+        "ID",
+        "Nome",
+        "Telefone",
+        "Convidado De",
+        "Adultos",
+        "Crianças",
+        "Crianças 0800",
+        "Crianças Pagantes",
+        "Total de Pessoas",
+        "Mesa",
+        "Presente",
+        "Obs Mesa"
+      ];
+
+      // ESCAPAR CAMPOS PARA CSV
+      function csvValue(value) {
+        return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+      }
+
+      const rows = allData.map(i => {
+
+        const adultos = Number(i.adultos) || 0;
+        const criancas = Number(i.criancas) || 0;
+        const criancas0800 = Number(i.criancas_0800) || 0;
+
+        const criancasPagantes = criancas - criancas0800;
+
+        const totalPessoas = adultos + criancas;
+
+        return [
+
+          i.id,
+          csvValue(i.nome),
+          csvValue(i.telefone),
+          csvValue(i.convidado_de),
+          adultos,
+          criancas,
+          criancas0800,
+          criancasPagantes,
+          totalPessoas,
+          i.mesa_numero || '',
+          i.presente ? 'Sim' : 'Não',
+          csvValue(i.observacoes_mesa || '')
+
+        ].join(',');
+
+      });
+
+      const csvContent =
+        "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
+
+      const blob = new Blob(
+        [csvContent],
+        { type: 'text/csv;charset=utf-8;' }
+      );
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'lista_confirmacoes.csv';
+
       document.body.appendChild(link);
       link.click();
+
       document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+
     }
 
+    // ==========================================
+    // INICIALIZAÇÃO
+    // ==========================================
+
     loadData();
+
   </script>
+
 </body>
 </html>
